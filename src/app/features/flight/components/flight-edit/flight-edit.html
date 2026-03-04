@@ -1,0 +1,23 @@
+<div style="max-width:500px; margin:2rem auto; font-family:Arial, sans-serif;">
+  <h2>Edit Flight</h2>
+  <form>
+    <div style="margin-bottom:1rem;">
+      <label style="display:block; margin-bottom:4px;">Source</label>
+      <input type="text" name="source" [(ngModel)]="flight.source" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <label style="display:block; margin-bottom:4px;">Destination</label>
+      <input type="text" name="destination" [(ngModel)]="flight.destination" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <label style="display:block; margin-bottom:4px;">Departure Date</label>
+      <input type="date" name="departureDate" [(ngModel)]="flight.departureDate" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <label style="display:block; margin-bottom:4px;">Departure Time</label>
+      <input type="time" name="departureTime" [(ngModel)]="flight.departureTime" step="1" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <button type="submit" (click)="updateFlight()" style="background:#28a745; color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:4px;">Update Flight</button>
+    <button type="button" style="margin-left:10px; background:#6c757d; color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:4px;">Cancel</button>
+  </form>
+</div>

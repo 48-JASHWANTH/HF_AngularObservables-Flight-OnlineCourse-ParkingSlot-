@@ -1,0 +1,60 @@
+<div style="max-width:800px; margin:2rem auto; font-family:Arial, sans-serif;">
+  <h2>All Flights</h2>
+  <table style="width:100%; border-collapse:collapse;">
+    <thead style="background:#f0f0f0;">
+      <tr>
+        <th style="padding:10px; border:1px solid #ccc;">ID</th>
+        <th style="padding:10px; border:1px solid #ccc;">Source</th>
+        <th style="padding:10px; border:1px solid #ccc;">Destination</th>
+        <th style="padding:10px; border:1px solid #ccc;">Date</th>
+        <th style="padding:10px; border:1px solid #ccc;">Time</th>
+        <th style="padding:10px; border:1px solid #ccc;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- <tr>
+        <td style="padding:10px; border:1px solid #ccc;">1</td>
+        <td style="padding:10px; border:1px solid #ccc;">New York</td>
+        <td style="padding:10px; border:1px solid #ccc;">London</td>
+        <td style="padding:10px; border:1px solid #ccc;">2026-04-10</td>
+        <td style="padding:10px; border:1px solid #ccc;">08:00</td>
+        <td style="padding:10px; border:1px solid #ccc;">
+          <button style="margin-right:5px; background:#28a745; color:white; border:none; padding:5px 10px; cursor:pointer;">Edit</button>
+          <button style="background:#dc3545; color:white; border:none; padding:5px 10px; cursor:pointer;">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:10px; border:1px solid #ccc;">2</td>
+        <td style="padding:10px; border:1px solid #ccc;">Chicago</td>
+        <td style="padding:10px; border:1px solid #ccc;">Paris</td>
+        <td style="padding:10px; border:1px solid #ccc;">2026-05-15</td>
+        <td style="padding:10px; border:1px solid #ccc;">14:30</td>
+        <td style="padding:10px; border:1px solid #ccc;">
+          <button style="margin-right:5px; background:#28a745; color:white; border:none; padding:5px 10px; cursor:pointer;">Edit</button>
+          <button style="background:#dc3545; color:white; border:none; padding:5px 10px; cursor:pointer;">Delete</button>
+        </td>
+      </tr> -->
+      @if(fservice.flights$| async; as flights){
+        @for (flight of flights; track flight.id) {
+          <tr>
+            <td style="padding:10px; border:1px solid #ccc;">{{flight.id}}</td>
+            <td style="padding:10px; border:1px solid #ccc;">{{flight.source}}</td>
+            <td style="padding:10px; border:1px solid #ccc;">{{flight.destination}}</td>
+            <td style="padding:10px; border:1px solid #ccc;">{{flight.departureDate | date}}</td>
+            <td style="padding:10px; border:1px solid #ccc;">{{flight.departureTime}}</td>
+            <td style="padding:10px; border:1px solid #ccc;">
+              <button (click)="goToUpdateFlight(flight)"style="margin-right:5px; background:#28a745; color:white; border:none; padding:5px 10px; cursor:pointer;">Edit</button>
+              <app-flight-delete [id]="flight.id"></app-flight-delete>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" style="padding:10px; border:1px solid #ccc; text-align:center;">No flights available</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+  <br/>
+  <button (click)="goToAddFlight()" style="background:#007bff; color:white; border:none; padding:8px 16px; cursor:pointer;">+ Add Flight</button>
+</div>

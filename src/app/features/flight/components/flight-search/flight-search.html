@@ -1,0 +1,42 @@
+<div style="max-width:600px; margin:2rem auto; font-family:Arial, sans-serif;">
+  <h2>Search Flights</h2>
+  <form style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:1.5rem;">
+    <div style="flex:1; min-width:150px;">
+      <label style="display:block; margin-bottom:4px;">Source</label>
+      <input type="text" placeholder="e.g. New York" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="flex:1; min-width:150px;">
+      <label style="display:block; margin-bottom:4px;">Destination</label>
+      <input type="text" placeholder="e.g. London" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="flex:1; min-width:150px;">
+      <label style="display:block; margin-bottom:4px;">Departure Date</label>
+      <input type="date" style="width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;"/>
+    </div>
+    <div style="align-self:flex-end;">
+      <button type="submit" style="background:#007bff; color:white; border:none; padding:9px 18px; cursor:pointer; border-radius:4px;">Search</button>
+    </div>
+  </form>
+
+  <h3>Results</h3>
+  <table style="width:100%; border-collapse:collapse;">
+    <thead style="background:#f0f0f0;">
+      <tr>
+        <th style="padding:10px; border:1px solid #ccc;">ID</th>
+        <th style="padding:10px; border:1px solid #ccc;">Source</th>
+        <th style="padding:10px; border:1px solid #ccc;">Destination</th>
+        <th style="padding:10px; border:1px solid #ccc;">Date</th>
+        <th style="padding:10px; border:1px solid #ccc;">Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:10px; border:1px solid #ccc;">1</td>
+        <td style="padding:10px; border:1px solid #ccc;">New York</td>
+        <td style="padding:10px; border:1px solid #ccc;">London</td>
+        <td style="padding:10px; border:1px solid #ccc;">2026-04-10</td>
+        <td style="padding:10px; border:1px solid #ccc;">08:00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
